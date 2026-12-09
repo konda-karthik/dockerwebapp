@@ -2,20 +2,20 @@ version: "3.9"
 
 services:
   devopsdb:
-    image: shaikmustafa/flm-oct:db
+    image: karthikkonda187/mynewapp:dbimage
     ports:
       - "3306:3306"
     deploy:
-      replicas: 1
+      replicas: 4
     networks:
       - mynetwork
 
   application:
-    image: shaikmustafa/flm-oct:javaapp
+    image: karthikkonda187/mynewapp:appimage
     ports:
       - "1111:8080"
     deploy:
-      replicas: 3
+      replicas: 5
     depends_on:
       - devopsdb
     networks:
